@@ -1,0 +1,24 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { Flame, CheckCircle, Zap, Droplet, Bus } from 'lucide-react';
+const Tracker = () => {
+    const [log, setLog] = useState({ category: 'transport', value: '' });
+    const handleLog = (e) => {
+        e.preventDefault();
+        alert('Activity logged successfully! You saved 2.5 kg CO2 today.');
+        setLog({ category: 'transport', value: '' });
+    };
+    const streakDays = [true, true, true, false, false, false, false];
+    return (_jsxs("div", { className: "max-w-4xl mx-auto space-y-8", children: [_jsxs("div", { className: "flex items-center justify-between glass-card p-6 rounded-2xl", children: [_jsxs("div", { children: [_jsx("h2", { className: "text-2xl font-bold mb-1", children: "Daily Activity Tracker" }), _jsx("p", { className: "text-slate-500 dark:text-slate-400", children: "Log your green habits to build streaks." })] }), _jsxs("div", { className: "flex items-center gap-2 bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 px-4 py-2 rounded-full font-bold", children: [_jsx(Flame, { size: 20, className: "fill-orange-500" }), _jsx("span", { children: "3 Day Streak" })] })] }), _jsxs("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-8", children: [_jsxs(motion.div, { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, className: "glass-card p-6 rounded-2xl", children: [_jsx("h3", { className: "text-lg font-semibold mb-4", children: "Log Activity" }), _jsxs("form", { onSubmit: handleLog, className: "space-y-4", children: [_jsxs("div", { children: [_jsx("label", { className: "block text-sm font-medium mb-1", children: "Category" }), _jsx("div", { className: "grid grid-cols-4 gap-2", children: [
+                                                    { id: 'transport', icon: Bus },
+                                                    { id: 'energy', icon: Zap },
+                                                    { id: 'water', icon: Droplet },
+                                                    { id: 'food', icon: Flame }
+                                                ].map(cat => (_jsx("button", { type: "button", onClick: () => setLog({ ...log, category: cat.id }), className: `p-3 flex justify-center rounded-xl border ${log.category === cat.id ? 'bg-emerald-50 border-emerald-500 text-emerald-600 dark:bg-emerald-900/30 dark:border-emerald-400' : 'border-slate-200 dark:border-slate-700'}`, children: _jsx(cat.icon, { size: 20 }) }, cat.id))) })] }), _jsxs("div", { children: [_jsx("label", { className: "block text-sm font-medium mb-1", children: "Details / Value" }), _jsx("input", { type: "text", value: log.value, onChange: e => setLog({ ...log, value: e.target.value }), placeholder: "e.g. 5 miles cycled", className: "w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-transparent focus:ring-2 focus:ring-emerald-500 outline-none", required: true })] }), _jsx("button", { type: "submit", className: "w-full py-3 eco-gradient text-white rounded-xl font-medium shadow-md shadow-emerald-500/20", children: "Save Log" })] })] }), _jsxs(motion.div, { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, transition: { delay: 0.1 }, className: "glass-card p-6 rounded-2xl", children: [_jsx("h3", { className: "text-lg font-semibold mb-4", children: "This Week's Streak" }), _jsx("div", { className: "flex justify-between items-center mb-6", children: ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((day, i) => (_jsx("div", { className: "flex flex-col items-center gap-2", children: _jsx("div", { className: `w-8 h-8 rounded-full flex items-center justify-center ${streakDays[i] ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-400'}`, children: streakDays[i] ? _jsx(CheckCircle, { size: 16 }) : _jsx("span", { className: "text-xs", children: day }) }) }, i))) }), _jsx("h3", { className: "text-lg font-semibold mb-4", children: "Recent Logs" }), _jsx("div", { className: "space-y-3", children: [
+                                    { text: "Cycled to work", co2: "2.5 kg", time: "2 hours ago" },
+                                    { text: "Plant-based lunch", co2: "1.2 kg", time: "Yesterday" },
+                                    { text: "Used cold water wash", co2: "0.8 kg", time: "Yesterday" }
+                                ].map((item, i) => (_jsxs("div", { className: "flex justify-between items-center p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-700/50", children: [_jsxs("div", { children: [_jsx("p", { className: "font-medium", children: item.text }), _jsx("p", { className: "text-xs text-slate-500", children: item.time })] }), _jsxs("div", { className: "text-emerald-600 dark:text-emerald-400 font-bold text-sm", children: ["-", item.co2] })] }, i))) })] })] })] }));
+};
+export default Tracker;

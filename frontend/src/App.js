@@ -1,0 +1,20 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import Sidebar from './components/Sidebar';
+import Home from './pages/Home';
+import Dashboard from './pages/Dashboard';
+import Calculator from './pages/Calculator';
+import Tracker from './pages/Tracker';
+import Advisor from './pages/Advisor';
+import Challenges from './pages/Challenges';
+import Analytics from './pages/Analytics';
+import Education from './pages/Education';
+import Leaderboard from './pages/Leaderboard';
+import Profile from './pages/Profile';
+import { useState } from 'react';
+const App = () => {
+    const [sidebarOpen, setSidebarOpen] = useState(false);
+    return (_jsx(Router, { children: _jsxs("div", { className: "flex h-screen overflow-hidden bg-slate-50 dark:bg-slate-900", children: [_jsx(Sidebar, { isOpen: sidebarOpen, setIsOpen: setSidebarOpen }), _jsxs("div", { className: "relative flex flex-col flex-1 overflow-y-auto overflow-x-hidden", children: [_jsx(Navbar, { toggleSidebar: () => setSidebarOpen(!sidebarOpen) }), _jsx("main", { className: "w-full grow p-6", children: _jsxs(Routes, { children: [_jsx(Route, { path: "/", element: _jsx(Home, {}) }), _jsx(Route, { path: "/dashboard", element: _jsx(Dashboard, {}) }), _jsx(Route, { path: "/calculator", element: _jsx(Calculator, {}) }), _jsx(Route, { path: "/tracker", element: _jsx(Tracker, {}) }), _jsx(Route, { path: "/advisor", element: _jsx(Advisor, {}) }), _jsx(Route, { path: "/challenges", element: _jsx(Challenges, {}) }), _jsx(Route, { path: "/analytics", element: _jsx(Analytics, {}) }), _jsx(Route, { path: "/education", element: _jsx(Education, {}) }), _jsx(Route, { path: "/leaderboard", element: _jsx(Leaderboard, {}) }), _jsx(Route, { path: "/profile", element: _jsx(Profile, {}) })] }) })] })] }) }));
+};
+export default App;

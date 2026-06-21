@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  ecotrack-ai:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+    volumes:
+      # Mount a volume for SQLite data persistence during local dev
+      - ecotrack-data:/app/data
+
+volumes:
+  ecotrack-data:

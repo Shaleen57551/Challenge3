@@ -1,0 +1,12 @@
+{
+  "name": "ecotrack-ai-monorepo",
+  "version": "1.0.0",
+  "description": "EcoTrack AI Monorepo",
+  "scripts": {
+    "start": "cd backend && node server.js",
+    "dev:backend": "cd backend && node server.js",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build": "cd frontend && npm run build",
+    "postinstall": "cd backend && npm install && cd ../frontend && npm install"
+  }
+}
